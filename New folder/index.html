@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Language App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f5f8;
+      --card:#ffffff;
+      --text:#15151b;
+      --muted:#8c8f9a;
+      --line:rgba(0,0,0,.06);
+      --shadow: 0 16px 40px rgba(19, 18, 38, .08);
+      --shadow-soft: 0 10px 25px rgba(19, 18, 38, .05);
+      --purple1:#b43cff;
+      --purple2:#5d28ff;
+      --blue1:#4d7cff;
+      --blue2:#2cc4f6;
+      --green1:#57d8b4;
+      --green2:#d0f6ee;
+      --orange1:#ffbd3a;
+      --pink1:#ff88c8;
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+
+    .app{
+      width:100%;
+      max-width:430px;
+      margin:0 auto;
+      min-height:100vh;
+      background:var(--bg);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .page{
+      padding:18px 18px 96px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .lang{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+    }
+
+    .flag{
+      width:38px;height:38px;
+      border-radius:50%;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      box-shadow:var(--shadow-soft);
+      font-size:22px;
+    }
+
+    .lang .down{
+      font-size:16px;
+      color:var(--muted);
+    }
+
+    .stats{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      font-weight:800;
+    }
+
+    .stat{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:18px;
+      color:#1f1f27;
+    }
+
+    .hero{
+      border-radius:34px;
+      padding:22px 20px;
+      color:#fff;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.25), transparent 28%),
+        linear-gradient(135deg, #dc2cff 0%, #7a2cf8 55%, #4c21e6 100%);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      margin-bottom:18px;
+      min-height:122px;
+    }
+
+    .hero small{
+      opacity:.82;
+      display:block;
+      margin-bottom:10px;
+      font-weight:600;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero h1{
+      margin:0;
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:-.03em;
+      position:relative;
+      z-index:1;
+    }
+
+    .play{
+      position:absolute;
+      right:18px;
+      top:50%;
+      transform:translateY(-50%);
+      width:56px;height:56px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.8);
+      background:rgba(255,255,255,.08);
+      display:grid;
+      place-items:center;
+      backdrop-filter: blur(8px);
+      z-index:1;
+    }
+
+    .play::before{
+      content:"▶";
+      font-size:17px;
+      margin-left:3px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .box{
+      background:#fff;
+      border-radius:28px;
+      padding:22px 18px;
+      min-height:142px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(0,0,0,.03);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .box h3{
+      margin:0;
+      font-size:28px;
+      font-weight:900;
+      line-height:1.05;
+      letter-spacing:-.03em;
+    }
+
+    .box span{
+      display:block;
+      margin-top:12px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .box .emoji{
+      position:absolute;
+      right:16px;
+      top:18px;
+      font-size:34px;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.10));
+    }
+
+    .box.outline{
+      border:1px solid rgba(123,77,255,.22);
+      box-shadow: 0 12px 28px rgba(123,77,255,.09);
+    }
+
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin: 18px 2px 14px;
+    }
+
+    .section-head h2{
+      margin:0;
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    .section-head a{
+      color:#23232d;
+      font-weight:700;
+    }
+
+    .tools{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px 10px;
+      margin-bottom:22px;
+    }
+
+    .tool{
+      text-align:center;
+    }
+
+    .tool .icon{
+      width:80px;height:80px;
+      margin:0 auto 10px;
+      border-radius:22px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(0,0,0,.03);
+      font-size:30px;
+      color:#7b4dff;
+    }
+
+    .tool p{
+      margin:0;
+      font-size:15px;
+      font-weight:700;
+      line-height:1.25;
+    }
+
+    .title{
+      margin: 8px 2px 12px;
+      font-size:22px;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .search{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.04);
+      box-shadow:var(--shadow-soft);
+      border-radius:22px;
+      padding:14px 16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .search input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      font-size:15px;
+      color:#333;
+    }
+
+    .search .icon{
+      color:#9a9aa6;
+      font-size:20px;
+    }
+
+    .chips{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding-bottom:6px;
+      margin-bottom:14px;
+      scrollbar-width:none;
+    }
+    .chips::-webkit-scrollbar{display:none}
+
+    .chip{
+      border:none;
+      background:#fff;
+      color:#1c1c24;
+      padding:12px 18px;
+      border-radius:999px;
+      box-shadow:var(--shadow-soft);
+      font-weight:700;
+      white-space:nowrap;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    .chip.active{
+      background:linear-gradient(135deg, #8f54ff, #6c2bf0);
+      color:#fff;
+      box-shadow: 0 10px 22px rgba(108,43,240,.25);
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .person{
+      background:#fff;
+      border-radius:26px;
+      box-shadow:var(--shadow-soft);
+      padding:14px 14px 14px 16px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      border:1px solid rgba(0,0,0,.03);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .person::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.12;
+      background:linear-gradient(135deg, var(--accent1), var(--accent2));
+      pointer-events:none;
+    }
+
+    .avatar{
+      width:58px;height:58px;
+      border-radius:50%;
+      object-fit:cover;
+      flex:none;
+      border:3px solid rgba(123,77,255,.18);
+      position:relative;
+      z-index:1;
+    }
+
+    .info{
+      flex:1;
+      position:relative;
+      z-index:1;
+      min-width:0;
+    }
+
+    .info h3{
+      margin:0 0 7px;
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:#6b4cff;
+      background:rgba(123,77,255,.10);
+    }
+
+    .go{
+      width:44px;height:44px;
+      border-radius:50%;
+      background:#f4f4f6;
+      display:grid;
+      place-items:center;
+      font-size:24px;
+      color:#34343d;
+      flex:none;
+      position:relative;
+      z-index:1;
+    }
+
+    .course-list{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .course{
+      background:#fff;
+      border-radius:26px;
+      box-shadow:var(--shadow-soft);
+      padding:16px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      border:1px solid rgba(0,0,0,.03);
+    }
+
+    .course .avatar{
+      width:68px;height:68px;
+      border:none;
+    }
+
+    .course .main{
+      flex:1;
+      min-width:0;
+    }
+
+    .course .teacher{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:4px;
+    }
+
+    .course h3{
+      margin:0 0 8px;
+      font-size:19px;
+      font-weight:900;
+      line-height:1.2;
+      letter-spacing:-.02em;
+    }
+
+    .meta{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      color:#777a87;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    .meta span{
+      display:flex;
+      align-items:center;
+      gap:5px;
+    }
+
+    .promo{
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.35), transparent 24%),
+        linear-gradient(135deg, #7857ff 0%, #4e9ffb 100%);
+      color:#fff;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      overflow:hidden;
+      margin-bottom:14px;
+      position:relative;
+    }
+
+    .promo h3{
+      margin:0 0 6px;
+      font-size:24px;
+      font-weight:900;
+    }
+
+    .promo p{
+      margin:0;
+      line-height:1.4;
+      opacity:.92;
+      font-weight:500;
+    }
+
+    .promo .crown{
+      font-size:68px;
+      line-height:1;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,.18));
+    }
+
+    .games{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .game{
+      min-height:136px;
+      border-radius:28px;
+      padding:18px;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .game .text{
+      max-width:58%;
+      position:relative;
+      z-index:1;
+    }
+
+    .game h3{
+      margin:0 0 8px;
+      font-size:24px;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .game p{
+      margin:0;
+      line-height:1.45;
+      opacity:.92;
+    }
+
+    .game .art{
+      font-size:66px;
+      line-height:1;
+      flex:none;
+      position:relative;
+      z-index:1;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,.16));
+    }
+
+    .g1{background:linear-gradient(135deg,#8e46ff,#c72dd4);}
+    .g2{background:linear-gradient(135deg,#ff4f31,#ffbf1f);}
+    .g3{background:linear-gradient(135deg,#8e46ff,#6d2ef4);}
+    .g4{background:linear-gradient(135deg,#1e5cff,#0fc2ff);}
+    .g5{background:linear-gradient(135deg,#2bb7ea,#1778dd);}
+    .g6{background:linear-gradient(135deg,#ffb223,#ffd66a); color:#fff;}
+
+    .fab{
+      position:fixed;
+      right:calc(50% - 200px + 18px);
+      bottom:86px;
+      width:58px;height:58px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #7f52ff, #5d2cf2);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      box-shadow:0 16px 30px rgba(93,44,242,.35);
+      font-size:28px;
+      z-index:30;
+    }
+
+    .bottom-nav{
+      position:sticky;
+      bottom:0;
+      margin:0 auto;
+      max-width:430px;
+      background:rgba(255,255,255,.82);
+      backdrop-filter: blur(18px);
+      border-top:1px solid rgba(0,0,0,.05);
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      padding:10px 8px 12px;
+      z-index:20;
+    }
+
+    .nav{
+      width:50px;height:50px;
+      display:grid;
+      place-items:center;
+      color:#b6b7c1;
+      font-size:24px;
+      border-radius:16px;
+      transition:.2s ease;
+    }
+
+    .nav.active{
+      color:#7b4dff;
+      background:rgba(123,77,255,.12);
+    }
+
+    @media (max-width: 380px){
+      .hero h1{font-size:26px}
+      .box h3{font-size:25px}
+      .tool .icon{width:72px;height:72px}
+      .game h3{font-size:21px}
+      .promo .crown{font-size:60px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="page">
+      <div class="topbar">
+        <div class="lang">
+          <div class="flag">🇬🇧</div>
+          <div class="down">⌄</div>
+        </div>
+        <div class="stats">
+          <div class="stat">⭐ <span id="stars">0</span></div>
+          <div class="stat">🚀 <span id="rocket">1</span></div>
+        </div>
+      </div>
+
+      <section class="hero">
+        <small>1-bo‘lim · 6 ta dars</small>
+        <h1>Introduction</h1>
+        <div class="play"></div>
+      </section>
+
+      <section class="grid2">
+        <div class="box">
+          <h3>Bepul<br>kurslar</h3>
+          <span>Ko‘rish →</span>
+        </div>
+        <div class="box outline">
+          <div class="emoji">👑</div>
+          <h3>Pro<br>kurslar</h3>
+          <span>Ko‘rish →</span>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>Mening to‘plamim</h2>
+        <a href="#tools">Tahrirlash →</a>
+      </div>
+
+      <section class="tools" id="tools">
+        <div class="tool"><div class="icon">🎙️</div><p>So‘zlashuv klubi</p></div>
+        <div class="tool"><div class="icon">📖</div><p>Kutubxona</p></div>
+        <div class="tool"><div class="icon">🎤</div><p>Suhbatdosh</p></div>
+        <div class="tool"><div class="icon">🏅</div><p>2+6 sertifikati</p></div>
+        <div class="tool"><div class="icon">📝</div><p>IELTS kursi</p></div>
+        <div class="tool"><div class="icon">📋</div><p>Sinov imtihoni</p></div>
+        <div class="tool"><div class="icon">📚</div><p>Lug‘at</p></div>
+        <div class="tool"><div class="icon">💬</div><p>Afsonalar bilan suhbat</p></div>
+        <div class="tool"><div class="icon">⚡</div><p>Qat’iy o‘qituvchi</p></div>
+      </section>
+
+      <section>
+        <div class="title">Afsonalar bilan suhbat</div>
+
+        <div class="search">
+          <div class="icon">🔍</div>
+          <input type="text" placeholder="Kim bilan suhbatlashmoqchisiz?" />
+        </div>
+
+        <div class="chips">
+          <button class="chip active">Barchasi</button>
+          <button class="chip">Technology</button>
+          <button class="chip">Science</button>
+          <button class="chip">Politics</button>
+          <button class="chip">Sports</button>
+        </div>
+
+        <div class="list">
+          <div class="person" style="--accent1:#d4b4ff;--accent2:#fff;">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=12" alt="">
+            <div class="info">
+              <h3>Steve Jobs</h3>
+              <span class="badge">TECHNOLOGY</span>
+            </div>
+            <div class="go">›</div>
+          </div>
+
+          <div class="person" style="--accent1:#b9f5df;--accent2:#fff;">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=11" alt="">
+            <div class="info">
+              <h3>Abdukodir Khusanov</h3>
+              <span class="badge">SPORTS</span>
+            </div>
+            <div class="go">›</div>
+          </div>
+
+          <div class="person" style="--accent1:#c9dbff;--accent2:#fff;">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=32" alt="">
+            <div class="info">
+              <h3>Marie Curie</h3>
+              <span class="badge">SCIENCE</span>
+            </div>
+            <div class="go">›</div>
+          </div>
+
+          <div class="person" style="--accent1:#ffcae1;--accent2:#fff;">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=15" alt="">
+            <div class="info">
+              <h3>Lionel Messi</h3>
+              <span class="badge">SPORTS</span>
+            </div>
+            <div class="go">›</div>
+          </div>
+
+          <div class="person" style="--accent1:#ffe2a8;--accent2:#fff;">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=7" alt="">
+            <div class="info">
+              <h3>Cristiano Ronaldo</h3>
+              <span class="badge">SPORTS</span>
+            </div>
+            <div class="go">›</div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <div class="title">Bepul kurslar</div>
+
+        <div class="promo">
+          <div>
+            <h3>Maxsus taklif</h3>
+            <p>Siz uchun Ibrat Pro ga 50% chegirma</p>
+          </div>
+          <div class="crown">👑</div>
+        </div>
+
+        <div class="course-list">
+          <div class="course">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=50" alt="">
+            <div class="main">
+              <div class="teacher">Aziza Shokirova</div>
+              <h3>Turk tilidan so‘zlashuv</h3>
+              <div class="meta"><span>▶ 201</span><span>⏰ 25 soat</span></div>
+            </div>
+          </div>
+
+          <div class="course">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=44" alt="">
+            <div class="main">
+              <div class="teacher">Dilfuza Latipova</div>
+              <h3>Nemis tilidan intensiv darslar</h3>
+              <div class="meta"><span>▶ 235</span><span>⏰ 36 soat</span></div>
+            </div>
+          </div>
+
+          <div class="course">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=31" alt="">
+            <div class="main">
+              <div class="teacher">Nigina Rasulyeva</div>
+              <h3>Xitoy tili</h3>
+              <div class="meta"><span>▶ 308</span><span>⏰ 37 soat</span></div>
+            </div>
+          </div>
+
+          <div class="course">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=36" alt="">
+            <div class="main">
+              <div class="teacher">Kamola Rahmatjonova</div>
+              <h3>Hind tili</h3>
+              <div class="meta"><span>▶ 268</span><span>⏰ 28 soat</span></div>
+            </div>
+          </div>
+
+          <div class="course">
+            <img class="avatar" src="https://i.pravatar.cc/150?img=45" alt="">
+            <div class="main">
+              <div class="teacher">Saida Rashidova</div>
+              <h3>Uzbek language</h3>
+              <div class="meta"><span>▶ 102</span><span>⏰ 13 soat</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <div class="title">O‘yinlar</div>
+
+        <div class="games">
+          <div class="game g1">
+            <div class="text">
+              <h3>So'nggi harf</h3>
+              <p>Keyingi so‘z oldingi so‘zning oxirgi harfi bilan boshlanadi.</p>
+            </div>
+            <div class="art">🧩</div>
+          </div>
+
+          <div class="game g2">
+            <div class="text">
+              <h3>Esla-Mosla</h3>
+              <p>Rasmlarni eslang va ularni to‘g‘ri so‘zlar bilan moslang.</p>
+            </div>
+            <div class="art">❓</div>
+          </div>
+
+          <div class="game g3">
+            <div class="text">
+              <h3>So'ztopar</h3>
+              <p>Harflar orasiga yashiringan so‘zlarni toping.</p>
+            </div>
+            <div class="art">🔎</div>
+          </div>
+
+          <div class="game g6">
+            <div class="text">
+              <h3>Sirli So'z</h3>
+              <p>Kataklar ortidagi yashirin so‘zni toping.</p>
+            </div>
+            <div class="art">🟨</div>
+          </div>
+
+          <div class="game g4">
+            <div class="text">
+              <h3>Yuzma-Yuz</h3>
+              <p>Boshqalar bilan o‘ynang va to‘g‘ri tarjima variantlarini tanlang.</p>
+            </div>
+            <div class="art">VS</div>
+          </div>
+
+          <div class="game g5">
+            <div class="text">
+              <h3>So'zlar Jangi</h3>
+              <p>Super raqobat orqali ingliz tilini o‘rganing va mashq qiling.</p>
+            </div>
+            <div class="art">⌨️</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="fab">🔖</div>
+
+    <nav class="bottom-nav">
+      <a class="nav active" href="#">⌂</a>
+      <a class="nav" href="#">🎮</a>
+      <a class="nav" href="#">💬</a>
+      <a class="nav" href="#">🏆</a>
+      <a class="nav" href="#">👤</a>
+    </nav>
+  </div>
+</body>
+</html>
